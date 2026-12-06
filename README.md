@@ -364,7 +364,11 @@ Target: ~130 skills across 23+ categories.
 
 ## Contributing
 
-Contributions welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the skill template, frontmatter standard, and review process. Focused, single-surface skills are preferred over monolithic overviews.
+Contributions welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the skill template, frontmatter standard, and review process.
+
+## Companion MCP Servers
+
+- [CISA KEV and NVD CVE Vulnerability MCP](https://www.mcpstamp.com/free-servers/cisa-kev-nvd-cve-vulnerability-mcp/) - Free zero-auth remote MCP server for querying CISA Known Exploited Vulnerabilities and NVD CVE records inside Claude. Focused, single-surface skills are preferred over monolithic overviews.
 
 ## License
 
