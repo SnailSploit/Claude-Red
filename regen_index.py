@@ -44,7 +44,7 @@ def frontmatter(text):
     if dm: out['description'] = dm.group(1).strip().strip('"\'')
     return out
 
-old = json.loads(JSON.read_text())
+old = json.loads(JSON.read_text(encoding="utf-8"))
 
 skills = []
 for sk in sorted(SKILLS.rglob("SKILL.md")):
