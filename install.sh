@@ -94,12 +94,20 @@ fi
 
 mkdir -p "$DEST"
 
-# Use rsync if available for nicer output, else cp -r
+# Use rsync if available for nicer output, else cp -r.
+# macOS ships openrsync, which lacks --info=stats1, so probe for it and
+# fall back through plain rsync to cp.
+copied=0
 if command -v rsync >/dev/null 2>&1; then
-  rsync -a --info=stats1 "$SOURCE/" "$DEST/"
-else
-  cp -r "$SOURCE/." "$DEST/"
-  echo "Copied via cp (install rsync for progress info)."
+  if rsync --help 2>&1 | grep -q -- '--info'; then
+    rsync -a --info=stats1 "$SOURCE/" "$DEST/" && copied=1
+  else
+    rsync -a --stats "$SOURCE/" "$DEST/" && copied=1
+  fi
+fi
+if [ "$copied" -eq 0 ]; then
+  cp -R "$SOURCE/." "$DEST/"
+  echo "Copied via cp."
 fi
 
 skill_count=$(find "$DEST" -name SKILL.md | wc -l | tr -d ' ')
