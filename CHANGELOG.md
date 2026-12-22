@@ -22,6 +22,14 @@ All notable changes to `claude-red` are documented here. The library follows a p
 - Phase 5 — Web Basics (8 skills)
 - Phase 6 — Web Advanced (10 skills)
 
+### Added
+- `offensive-nosqli`, `offensive-ldap-injection`, `offensive-xpath-injection`, `offensive-ssi-injection`,
+  `offensive-prototype-pollution` — injection sub-class web skills. (Nullifidian)
+- `offensive-cors`, `offensive-cache-poisoning`, `offensive-subdomain-takeover`,
+  `offensive-host-header-injection`, `offensive-crlf-injection` — config/architecture web skills. (Nullifidian)
+- `offensive-headers-cookies`, `offensive-clickjacking`, `offensive-mass-assignment` — misconfiguration/UI
+  web skills. (Nullifidian)
+
 ## [0.3.0] — 2025-08
 
 ### Added — 10 New Categories (20 skills)
