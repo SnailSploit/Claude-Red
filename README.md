@@ -73,7 +73,7 @@ Paste the contents of a `SKILL.md` into a Project's system prompt or prepend it 
 
 | Category | Skills | Focus |
 |---|---:|---|
-| [Web Application](#web-application) | 16 | OWASP Top 10, business logic, advanced web vulnerability classes |
+| [Web Application](#web-application) | 29 | OWASP Top 10, business logic, advanced web vulnerability classes |
 | [Auth & Identity](#auth--identity) | 2 | JWT exploitation, OAuth/OIDC abuse |
 | [Active Directory](#active-directory) | 1 | On-prem AD attack methodology |
 | [Wireless](#wireless) | 14 | 802.11, WPA2/3, EAP, WPS, evil-twin, BLE, Zigbee, Z-Wave, LoRa, sub-GHz |
@@ -123,6 +123,19 @@ Paste the contents of a `SKILL.md` into a Project's system prompt or prepend it 
 | [`offensive-graphql`](Skills/web/offensive-graphql/SKILL.md) | GraphQL — introspection abuse, batching attacks, alias-based IDOR |
 | [`offensive-waf-bypass`](Skills/web/offensive-waf-bypass/SKILL.md) | WAF bypass — encoding tricks, chunked transfer, case mutation |
 | [`offensive-business-logic`](Skills/web/offensive-business-logic/SKILL.md) | Business logic — workflow bypass, pricing abuse, multi-step chains |
+| [`offensive-nosqli`](Skills/web/offensive-nosqli/SKILL.md) | NoSQL injection — operator injection ($ne/$gt/$regex/$where), JSON auth bypass, blind extraction |
+| [`offensive-ldap-injection`](Skills/web/offensive-ldap-injection/SKILL.md) | LDAP injection — filter metacharacters, always-true bypass, blind attribute read |
+| [`offensive-xpath-injection`](Skills/web/offensive-xpath-injection/SKILL.md) | XPath/XQuery injection — tautology bypass, schema-free blind document extraction |
+| [`offensive-ssi-injection`](Skills/web/offensive-ssi-injection/SKILL.md) | Server-Side & Edge-Side Includes — #exec/#include, ESI SSRF via caching proxies |
+| [`offensive-prototype-pollution`](Skills/web/offensive-prototype-pollution/SKILL.md) | JS prototype pollution — __proto__/constructor injection, gadget chains to DoS/XSS/RCE |
+| [`offensive-cors`](Skills/web/offensive-cors/SKILL.md) | CORS misconfiguration — origin reflection + credentials, null/regex bypass, data theft |
+| [`offensive-cache-poisoning`](Skills/web/offensive-cache-poisoning/SKILL.md) | Web cache poisoning & deception — unkeyed input, cache-key quirks, static-suffix deception |
+| [`offensive-subdomain-takeover`](Skills/web/offensive-subdomain-takeover/SKILL.md) | Subdomain takeover — dangling DNS/CNAME/NS, claimable-service fingerprints |
+| [`offensive-host-header-injection`](Skills/web/offensive-host-header-injection/SKILL.md) | Host header attacks — reset poisoning, routing SSRF, cache poisoning, vhost confusion |
+| [`offensive-crlf-injection`](Skills/web/offensive-crlf-injection/SKILL.md) | CRLF injection / response splitting — header & Set-Cookie injection, split-to-XSS |
+| [`offensive-headers-cookies`](Skills/web/offensive-headers-cookies/SKILL.md) | Security headers & cookie flags — CSP/HSTS/nosniff gaps, Secure/HttpOnly/SameSite |
+| [`offensive-clickjacking`](Skills/web/offensive-clickjacking/SKILL.md) | Clickjacking / UI redress — framability, transparent-overlay PoC, frame-buster bypass |
+| [`offensive-mass-assignment`](Skills/web/offensive-mass-assignment/SKILL.md) | Mass assignment / autobinding — privileged extra fields, over-posting, ownership tamper |
 
 ### Auth & Identity
 

@@ -97,19 +97,32 @@
     ],
     "web": [
       "offensive-business-logic",
+      "offensive-cache-poisoning",
+      "offensive-clickjacking",
+      "offensive-cors",
+      "offensive-crlf-injection",
       "offensive-deserialization",
       "offensive-file-upload",
       "offensive-graphql",
+      "offensive-headers-cookies",
+      "offensive-host-header-injection",
       "offensive-idor",
+      "offensive-ldap-injection",
+      "offensive-mass-assignment",
+      "offensive-nosqli",
       "offensive-open-redirect",
       "offensive-parameter-pollution",
+      "offensive-prototype-pollution",
       "offensive-race-condition",
       "offensive-rce",
       "offensive-request-smuggling",
       "offensive-sqli",
+      "offensive-ssi-injection",
       "offensive-ssrf",
       "offensive-ssti",
+      "offensive-subdomain-takeover",
       "offensive-waf-bypass",
+      "offensive-xpath-injection",
       "offensive-xss",
       "offensive-xxe"
     ],
@@ -432,6 +445,30 @@
       "description": "Business logic vulnerability testing for web/mobile/API engagements. Covers workflow bypass, state machine violations, multi-step process abuse, price/quantity/discount manipulation, currency confusion, coupon stacking, refund/chargeback abuse, race conditions on logic boundaries, parameter tampering for hidden flows, role/tenant boundary violations, time-of-check vs use, anti-automation defeat, fraud-detection evasion, and subscription/quota abuse. Use when scoping an application after surface-level OWASP Top 10 has been covered, or when the asset is a transactional/marketplace/fintech/e-commerce/SaaS app where logic flaws produce direct financial impact."
     },
     {
+      "name": "offensive-cache-poisoning",
+      "category": "web",
+      "path": "Skills/web/offensive-cache-poisoning/SKILL.md",
+      "description": "Web cache poisoning and web cache deception testing. Covers unkeyed-input poisoning (unkeyed headers like X-Forwarded-Host, X-Forwarded-Scheme, and query params that influence a cached response), cache-key probing to find what is and is not keyed, fat GET and parameter cloaking, cache-key normalization quirks, chaining unkeyed input into stored XSS/redirect/DoS served to every visitor, and web cache deception (tricking a cache into storing authenticated responses under a static-looking path). Use this when a CDN or reverse proxy (Varnish, Cloudflare-style, Akamai-style, Fastly) sits in front of the app, when responses carry cache headers (X-Cache, Age, CF-Cache-Status), or when path/extension handling looks loose. Trigger terms: web cache poisoning, cache deception, unkeyed input, cache key, X-Forwarded-Host poisoning, CDN cache attack."
+    },
+    {
+      "name": "offensive-clickjacking",
+      "category": "web",
+      "path": "Skills/web/offensive-clickjacking/SKILL.md",
+      "description": "Clickjacking and UI-redress testing — framing a target page in a transparent overlay so a victim's clicks/keystrokes land on sensitive controls they can't see. Covers confirming framability (absent X-Frame-Options and CSP frame-ancestors), building a transparent-iframe PoC, drag-and-drop and keystroke variants, double-framing to defeat weak frame-busters, and chaining framed state-changing actions (one-click account changes, OAuth consent, fund transfers) into account takeover or privilege actions. Use this when a sensitive, state-changing page lacks framing protection, or to demonstrate real impact from a \"missing X-Frame-Options\" finding. Trigger terms: clickjacking, UI redress, frame-ancestors, X-Frame-Options, transparent iframe, frame busting."
+    },
+    {
+      "name": "offensive-cors",
+      "category": "web",
+      "path": "Skills/web/offensive-cors/SKILL.md",
+      "description": "Cross-Origin Resource Sharing (CORS) misconfiguration testing. Covers reflected-origin with credentials, null-origin trust, weak origin regex (prefix/suffix/substring and unescaped-dot bypasses), trusting insecure (http) or arbitrary subdomains, and chaining a permissive ACAO plus Access-Control-Allow-Credentials into cross-origin theft of authenticated responses. Explains how to read preflight behavior and build a proof-of-concept fetch. Use this when an API returns Access-Control-Allow-Origin, when a SPA talks to an API on another origin, or when an endpoint serves sensitive authenticated data that a malicious page might read cross-origin. Trigger terms: CORS misconfiguration, ACAO reflection, Access-Control-Allow-Credentials, null origin, origin reflection, cross-origin data theft."
+    },
+    {
+      "name": "offensive-crlf-injection",
+      "category": "web",
+      "path": "Skills/web/offensive-crlf-injection/SKILL.md",
+      "description": "CRLF injection and HTTP response splitting testing — injecting carriage-return/line-feed sequences into response headers via reflected input (Location, Set-Cookie, redirect targets, custom headers) to add headers, set cookies, split a second response, enable header-based XSS, or poison downstream caches. Covers encodings and filter bypasses (%0d%0a, %0a, %E5%98%8A%E5%98%8D unicode, double-encoding), session fixation via injected Set-Cookie, and open-redirect-to-CRLF escalation. Distinct from request smuggling (that is front-end/back-end desync; this is header injection via input). Use this when user input reaches a response header or redirect URL, when a parameter is echoed into Location, or when log/header values are user-controlled. Trigger terms: CRLF injection, HTTP response splitting, header injection, Location injection, Set-Cookie injection, %0d%0a."
+    },
+    {
       "name": "offensive-deserialization",
       "category": "web",
       "path": "Skills/web/offensive-deserialization/SKILL.md",
@@ -450,10 +487,40 @@
       "description": "Offensive methodology for attacking GraphQL APIs during penetration tests and bug bounty engagements. Covers the full attack lifecycle: endpoint discovery, introspection abuse and blind schema reconstruction when introspection is disabled, authentication and authorization bypass through Relay node IDs and nested object traversal, injection via variables and directives, query batching for brute force and OTP bypass, denial of service through depth bombs and alias amplification, WebSocket subscription hijacking, information disclosure through verbose errors and field suggestion oracles, and file upload abuse via the multipart GraphQL specification. Includes tool-specific guidance for InQL, graphql-cop, CrackQL, BatchQL, Altair, GraphQL Voyager, and clairvoyance. Trigger on: GraphQL, graphql, introspection query, batching attack, query depth, GraphQL injection, GraphQL IDOR, field suggestion, GraphQL auth bypass, GraphQL DoS, GraphQL security, graphql-cop, InQL, CrackQL, BatchQL, Relay node, alias amplification, subscription abuse, multipart upload GraphQL, schema enumeration, __schema, __type."
     },
     {
+      "name": "offensive-headers-cookies",
+      "category": "web",
+      "path": "Skills/web/offensive-headers-cookies/SKILL.md",
+      "description": "Security misconfiguration testing for HTTP response headers and cookie attributes — the recon-and-weaponize surface behind \"missing security headers.\" Covers absent or weak Content-Security-Policy, HSTS, X-Content-Type-Options, X-Frame-Options/frame-ancestors, Referrer-Policy, and Permissions-Policy, and cookie flag weaknesses (missing Secure/HttpOnly/SameSite, over-broad Domain/Path, long-lived session cookies). Explains how each gap enables or amplifies a real attack (XSS via weak CSP, clickjacking via missing frame-ancestors, token theft via missing HttpOnly, CSRF via SameSite=None, MIME-sniff XSS). Use this as the baseline configuration pass on any web target, or when triaging what an injection/clickjacking/CSRF finding can actually achieve. Trigger terms: security headers, missing headers, CSP, HSTS, cookie flags, HttpOnly, SameSite, Secure cookie, misconfiguration."
+    },
+    {
+      "name": "offensive-host-header-injection",
+      "category": "web",
+      "path": "Skills/web/offensive-host-header-injection/SKILL.md",
+      "description": "HTTP Host header attack testing — abusing the Host (and routing overrides like X-Forwarded-Host) when an app trusts it to build absolute URLs or route requests. Covers password-reset poisoning (attacker host in reset links), web-cache poisoning via unkeyed Host, routing-based SSRF and access bypass to internal vhosts, authentication/validation bypass via duplicate or override headers, and virtual-host confusion. Explains injection shapes (override headers, duplicate Host, absolute-URI request line, port/line-wrap tricks). Use this when the app emits absolute links containing its own hostname, has password reset / email flows, sits behind a proxy or vhost router, or reflects the Host anywhere. Trigger terms: host header injection, host header attack, password reset poisoning, X-Forwarded-Host, routing SSRF, vhost confusion."
+    },
+    {
       "name": "offensive-idor",
       "category": "web",
       "path": "Skills/web/offensive-idor/SKILL.md",
       "description": "IDOR (Insecure Direct Object Reference) testing checklist: object ID enumeration, horizontal/vertical privilege escalation, GUID predictability, indirect references via hashes, chained IDOR, and API endpoint IDOR. Use for web app pentests and bug bounty IDOR discovery."
+    },
+    {
+      "name": "offensive-ldap-injection",
+      "category": "web",
+      "path": "Skills/web/offensive-ldap-injection/SKILL.md",
+      "description": "LDAP injection testing against directory-backed authentication and search (Active Directory, OpenLDAP, eDirectory) exposed through web apps. Covers LDAP search-filter metacharacter injection, authentication bypass via always-true filters and wildcard matching, blind attribute extraction by walking filters character by character, and distinguishing AND- vs OR-rooted filters. Use this when login, user lookup, group membership, or address-book search is backed by an LDAP directory, when usernames resolve to directory entries, or when a login form sits in front of a corporate directory. Trigger terms: LDAP injection, LDAPi, directory injection, search filter injection, Active Directory login bypass, wildcard auth bypass."
+    },
+    {
+      "name": "offensive-mass-assignment",
+      "category": "web",
+      "path": "Skills/web/offensive-mass-assignment/SKILL.md",
+      "description": "Mass assignment / autobinding / object-injection testing — adding extra object properties to a create/update request that the server binds straight to a model, letting you set fields the UI never exposed (role, isAdmin, balance, verified, price, ownerId, tenantId). Covers discovering the hidden property names (from responses, GET/read models, schemas, client code), crafting the extra-field request across JSON/form/nested shapes, privilege escalation and price/ownership tampering, and framework-specific autobinding (Rails strong-params gaps, Spring, ASP.NET model binding, Node/Mongoose). Use this on any create/update/profile/registration/checkout endpoint that accepts a body bound to a server object, especially APIs. Trigger terms: mass assignment, autobinding, object injection, strong parameters, over-posting, extra parameter, privilege field injection."
+    },
+    {
+      "name": "offensive-nosqli",
+      "category": "web",
+      "path": "Skills/web/offensive-nosqli/SKILL.md",
+      "description": "NoSQL injection testing for document and key-value stores (MongoDB, CouchDB, Redis-backed query layers, Elasticsearch query DSL). Covers operator injection ($ne, $gt, $regex, $where, $in), authentication bypass via type confusion in JSON bodies, boolean- and time-based blind extraction, server-side JavaScript injection through $where and mapReduce, and syntax-error fingerprinting that distinguishes NoSQL back ends from SQL. Use this when a target accepts JSON or array-typed parameters, uses a document database, or when SQL injection payloads fail but the login or search still behaves oddly under type manipulation. Trigger terms: NoSQL injection, NoSQLi, MongoDB injection, operator injection, $where injection, JSON auth bypass, type juggling in queries."
     },
     {
       "name": "offensive-open-redirect",
@@ -466,6 +533,12 @@
       "category": "web",
       "path": "Skills/web/offensive-parameter-pollution/SKILL.md",
       "description": "HTTP parameter pollution (HPP) checklist: duplicate parameter injection, backend vs frontend parsing differences, WAF bypass via HPP, server-side vs client-side HPP, and practical exploitation patterns. Use when testing web applications for parameter handling flaws."
+    },
+    {
+      "name": "offensive-prototype-pollution",
+      "category": "web",
+      "path": "Skills/web/offensive-prototype-pollution/SKILL.md",
+      "description": "JavaScript prototype pollution testing, server-side (Node.js) and client-side. Covers injecting __proto__, constructor.prototype, and bracket-notation keys through JSON bodies, query strings, and recursive merge/clone/path-set sinks to corrupt Object.prototype, then escalating polluted properties into denial of service, property-injection logic bypass, XSS via polluted gadget sinks, and RCE gadget chains in Node (child_process, template options). Includes gadget discovery and framework-specific sinks (lodash merge/set, jQuery extend, Express/qs). Use this when an app merges user JSON into config/options objects, uses deep-merge/clone utilities, or parses nested query parameters. Trigger terms: prototype pollution, __proto__ injection, constructor.prototype, Object.prototype pollution, client-side prototype pollution, gadget chain."
     },
     {
       "name": "offensive-race-condition",
@@ -492,6 +565,12 @@
       "description": "SQL injection testing skill for offensive security assessments and bug bounty hunting. Covers error-based, UNION-based, boolean/time-based blind, out-of-band, second-order, NoSQL, GraphQL, WebSocket, and JSON-operator SQLi. Includes WAF bypass techniques, database-specific exploitation (MySQL, MSSQL, PostgreSQL, Oracle), cloud-native attack paths, ORM CVE tracking, and SQLmap automation. Use when performing web application SQL injection testing, database enumeration, privilege escalation via SQLi, or assessing injection vectors in APIs and modern stacks."
     },
     {
+      "name": "offensive-ssi-injection",
+      "category": "web",
+      "path": "Skills/web/offensive-ssi-injection/SKILL.md",
+      "description": "Server-Side Includes (SSI) and Edge-Side Includes (ESI) injection testing against web servers and reverse proxies/CDNs that process include directives in pages. Covers SSI directive injection using #exec (command execution), #include (file disclosure), and #echo/#printenv/#config (environment and variable leakage), across both reflected and stored injection points, with handler and extension fingerprinting (.shtml/.stm). Also covers ESI injection (<esi:include>) that turns a reflected sink into SSRF through a caching proxy such as Varnish, Squid, or Akamai-style edge, plus ESI variable leakage. Use this when a classic Apache or Nginx-fronted app reflects input into pages, when .shtml/.stm handlers are present, or when a CDN/edge cache sits in front of the app. Trigger terms: SSI injection, server-side includes, ESI injection, edge-side includes, #exec injection, shtml injection."
+    },
+    {
       "name": "offensive-ssrf",
       "category": "web",
       "path": "Skills/web/offensive-ssrf/SKILL.md",
@@ -504,10 +583,22 @@
       "description": "Dense description covering Server-Side Template Injection across Jinja2, Twig, Freemarker, Velocity, Pebble, Smarty, Mako, Handlebars, ERB, Thymeleaf, EJS, Pug. Engine fingerprinting, filter bypass, blind exploitation, WAF evasion, SSTI-to-RCE chains. Tools: tplmap. CWE-1336. MITRE T1190. Use when testing template rendering endpoints or exploiting template injection for code execution."
     },
     {
+      "name": "offensive-subdomain-takeover",
+      "category": "web",
+      "path": "Skills/web/offensive-subdomain-takeover/SKILL.md",
+      "description": "Subdomain takeover testing — finding dangling DNS records (CNAME, A/AAAA, NS) that point to de-provisioned third-party services an attacker can re-register to serve content on the victim's subdomain. Covers enumeration of subdomains and their DNS targets, fingerprinting claimable services (cloud storage buckets, pages/app platforms, CDNs, SaaS, Heroku/Azure/GitHub Pages style endpoints) by their unclaimed-service response signatures, confirming claimability, and impact (phishing on a trusted name, cookie scoping, OAuth/SSO redirect abuse, CSP bypass). Use this when you have an in-scope apex domain and want to sweep its subdomains, or when a subdomain returns a provider \"not found / no such bucket\" page. Trigger terms: subdomain takeover, dangling DNS, dangling CNAME, NS takeover, claimable service, can-i-take-over."
+    },
+    {
       "name": "offensive-waf-bypass",
       "category": "web",
       "path": "Skills/web/offensive-waf-bypass/SKILL.md",
       "description": "WAF bypass techniques checklist: encoding bypass (URL/HTML/Unicode/double encoding), case variation, comment injection, HTTP header manipulation, chunked encoding, IP rotation, timing attacks, and payload obfuscation per WAF vendor. Use when WAF is blocking payloads during web app tests."
+    },
+    {
+      "name": "offensive-xpath-injection",
+      "category": "web",
+      "path": "Skills/web/offensive-xpath-injection/SKILL.md",
+      "description": "XPath and XQuery injection testing against applications that query XML documents or XML databases for authentication, lookup, or configuration. Covers XPath filter metacharacter injection, authentication bypass via always-true predicates, boolean- and error-based blind extraction of arbitrary nodes with string-length and substring, and blind XPath injection that reconstructs the whole document without knowing its schema. Use this when a login or search is backed by an XML file or native XML database (BaseX, eXist, MarkLogic), when input lands in an XPath/XQuery expression, or when SQLi-style quotes change behavior but the back end is XML. Trigger terms: XPath injection, XQuery injection, XML query injection, blind XPath, XML auth bypass."
     },
     {
       "name": "offensive-xss",
@@ -606,6 +697,6 @@
       "description": "Zigbee, Thread, and Matter mesh-protocol attack methodology — IEEE 802.15.4 sniffing with TI CC2531 / CC2540 / Sonoff Zigbee Dongle E, KillerBee toolkit, Touchlink commissioning abuse with the well-known transport key, replay/injection attacks, Zigbee Cluster Library command abuse for door locks and bulbs, Thread network credential theft, Matter commissioning chain analysis, and 6LoWPAN/IPv6 routing exploitation. Use when targeting smart-home or commercial mesh deployments, Zigbee-based door locks, lighting, or sensor networks."
     }
   ],
-  "skill_count": 79,
+  "skill_count": 92,
   "category_count": 23
 }
