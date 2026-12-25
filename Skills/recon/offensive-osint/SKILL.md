@@ -208,6 +208,7 @@ description: "Comprehensive OSINT methodology skill for offensive security, red 
 | BNB Chain | [BSCScan](https://bscscan.com/) |
 | Polygon PoS | [PolygonScan](https://polygonscan.com/) |
 | Solana | [Solscan](https://solscan.io/) |
+| Nano (XNO) | [Nanexplorer](https://nanexplorer.com/) |
 | Multi-chain | [OKLink](https://www.oklink.com/) [Freemium], [Cielo](https://cielo.io/) |
 
 **L2 Explorers:** [Arbiscan](https://arbiscan.io/), [Optimistic Etherscan](https://optimistic.etherscan.io/), [BaseScan](https://basescan.org/), [zkSync Era](https://explorer.zksync.io/), [L2Beat](https://l2beat.com/) (risk/TVL comparison)

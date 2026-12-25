@@ -6,6 +6,7 @@ All notable changes to `claude-red` are documented here. The library follows a p
 
 ### Changed
 
+- Added Nanexplorer for Nano (XNO) addresses to the blockchain explorer table in `offensive-osint`.
 - Replaced an inactive EXIF viewer reference in `offensive-osint` with a browser-local metadata viewer and added evidence-corroboration guidance.
 
 ### Fixed
